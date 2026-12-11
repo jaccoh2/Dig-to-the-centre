@@ -24,7 +24,7 @@ public class MineGenerator : MonoBehaviour
         Generate();
     }
 
-    void Generate()
+    public void Generate()
     {
         mineTilemap.ClearAllTiles();
         cells.Clear();

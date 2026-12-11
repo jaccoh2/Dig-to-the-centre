@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PlayerMining : MonoBehaviour
@@ -83,18 +84,18 @@ public class PlayerMining : MonoBehaviour
 
     Vector2 GetDirection()
     {
-        if (Keyboard.current == null)
+        if (Mouse.current == null || !Mouse.current.leftButton.isPressed)
             return Vector2.zero;
 
-        if (Keyboard.current.sKey.isPressed)
-            return Vector2.down;
-        if (Keyboard.current.wKey.isPressed)
-            return Vector2.up;
-        if (Keyboard.current.aKey.isPressed)
-            return Vector2.left;
-        if (Keyboard.current.dKey.isPressed)
-            return Vector2.right;
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return Vector2.zero;
 
-        return Vector2.zero;
+        Vector2 mouse = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        Vector2 offset = mouse - (Vector2)transform.position;
+
+        if (Mathf.Abs(offset.x) > Mathf.Abs(offset.y))
+            return offset.x > 0f ? Vector2.right : Vector2.left;
+
+        return offset.y > 0f ? Vector2.up : Vector2.down;
     }
 }

@@ -10,6 +10,7 @@ public class HUD : MonoBehaviour
     public TMP_Text promptText;
     public Backpack backpack;
     public Wallet wallet;
+    public DayManager dayManager;
     public Transform player;
     public Transform surface;
 
@@ -25,7 +26,7 @@ public class HUD : MonoBehaviour
     void Update()
     {
         int depth = Mathf.Max(0, Mathf.FloorToInt(surface.position.y - player.position.y));
-        statsText.text = "$" + wallet.money + "\nBackpack " + backpack.Count + "/" + backpack.capacity + "\nDepth " + depth + "m";
+        statsText.text = "Day " + dayManager.Day + "\n$" + wallet.money + "\nBackpack " + backpack.Count + "/" + backpack.capacity + "\nDepth " + depth + "m";
 
         if (messageTimer > 0f)
         {
@@ -36,13 +37,13 @@ public class HUD : MonoBehaviour
         }
     }
 
-    public static void ShowMessage(string message)
+    public static void ShowMessage(string message, float duration = 2f)
     {
         if (instance == null)
             return;
 
         instance.messageText.text = message;
-        instance.messageTimer = 2f;
+        instance.messageTimer = duration;
     }
 
     public static void ShowPrompt(string prompt)

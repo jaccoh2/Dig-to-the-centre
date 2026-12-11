@@ -49,9 +49,14 @@ public class PlayerAbilities : MonoBehaviour
 
     void Teleport()
     {
+        ReturnHome();
+        HUD.ShowMessage("Teleported home");
+    }
+
+    public void ReturnHome()
+    {
         transform.position = spawnPoint;
         rb.linearVelocity = Vector2.zero;
-        HUD.ShowMessage("Teleported home");
     }
 
     void UpdateLight()
