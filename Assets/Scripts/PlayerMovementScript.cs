@@ -7,14 +7,12 @@ public class PlayerMovementScript : MonoBehaviour
     public float jumpForce = 10f;
 
     private Rigidbody2D rb;
-    private Collider2D playerCollider;
     private float move;
-    private bool allowJumping = false;
+    private ContactPoint2D[] contacts = new ContactPoint2D[8];
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        playerCollider = GetComponent<Collider2D>();
     }
 
     void Update()
@@ -30,19 +28,26 @@ public class PlayerMovementScript : MonoBehaviour
         if (Keyboard.current.dKey.isPressed)
             move = 1f;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded())
             Jump();
-
-        if (playerCollider != null && playerCollider.IsTouchingLayers())
-            allowJumping = true;
     }
 
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(
-            move * speed,
-            rb.linearVelocity.y
-        );
+        rb.linearVelocity = new Vector2(move * speed, rb.linearVelocity.y);
+    }
+
+    bool IsGrounded()
+    {
+        int count = rb.GetContacts(contacts);
+
+        for (int i = 0; i < count; i++)
+        {
+            if (contacts[i].normal.y > 0.5f)
+                return true;
+        }
+
+        return false;
     }
 
     void Jump()
