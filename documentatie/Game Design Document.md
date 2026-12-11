@@ -176,18 +176,13 @@ unity editor, vs code, piskel voor de pixel art en github om alles op te slaan.
 
 | week | wat | status |
 |---|---|---|
-| 1 | c# en unity leren en project op github zetten | klaar |
-| 2 | lopen springen en camera | klaar |
-| 3 | blokken tekenen mine minen backpack en verkopen | klaar |
-| 3 | 10 upgrades end day en het donker | klaar |
-| 4 | parallax achtergrond en sprites voor ore en speler | bezig |
-| 5 | geluid testen met klasgenoten en bugs fixen | nog doen |
-| 6 | documentatie afmaken en laten zien | nog doen |
+| 1 | c# en unity leren en project op github zetten. beginnen aan het spel poppetje maken sprites toevoegen en de gegenereerde mine toevoegen en mining en de backpack werkend laten maken.| klaar |
+| 2 | upgrades shop en sell toevoegen. | klaar |
 
 **wat er veranderd is**
-- ik was eerst met een ander project bezig (grappling man) maar ik ben gewisseld naar dig to the centre. ik was ook een keer alles kwijt en moest opnieuw beginnen dus nu staat alles op github.
-- de map van mijn project was te diep en dat gaf errors dus ik heb het verplaatst naar `C:\Unity`.
-- minen ging eerst met wasd maar nu met de linkermuisknop zodat wasd alleen voor lopen is.
+- ik was eerst met een ander project bezig (grappling man) maar ik ben gewisseld naar dig to the centre, omdat ik perongeluk de folder had verwijderd hierdoor moest ik overswitchen naar en nieuw project met maar 2 weken de tijd. dus nu staat alles op github.
+- de map van de project was te diep en dat gaf errors aan dus die heb ik verplaatst naar `C:\Unity`.
+- minen ging eerst met wasd maar nu met de linkermuisknop zodat wasd alleen voor lopen is. en het voelt en stuk fijner.
 - verkopen ging eerst vanzelf maar nu met e zodat je niet per ongeluk verkoopt.
 - de shop was eerst een stand maar nu een knop rechtsonder want dat is sneller.
 - end day is erbij gekomen zodat de mine weer vol wordt.
@@ -229,7 +224,7 @@ unity editor, vs code, piskel voor de pixel art en github om alles op te slaan.
 | teleporter kopen | max | max | goed |
 | end day | nieuwe mine en dag 2 | nieuwe mine $40 profit en dag 2 | goed |
 
-**tests door klasgenoten (nog doen)**
+**tests door klasgenoten (moet ik nog doen)**
 
 | tester | wat getest | feedback | wat ik heb aangepast |
 |---|---|---|---|
