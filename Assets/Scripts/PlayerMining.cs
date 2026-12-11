@@ -7,6 +7,7 @@ public class PlayerMining : MonoBehaviour
     public float mineSpeed = 1f;
     public int pickaxeLevel = 1;
     public float reach = 0.6f;
+    public float doubleOreChance;
 
     private Backpack backpack;
     private float warningCooldown;
@@ -51,7 +52,16 @@ public class PlayerMining : MonoBehaviour
         if (cell.ore != null)
         {
             backpack.Add(cell.ore);
-            HUD.ShowMessage("+1 " + cell.ore.name);
+
+            if (!backpack.IsFull && Random.value < doubleOreChance)
+            {
+                backpack.Add(cell.ore);
+                HUD.ShowMessage("+2 " + cell.ore.name + "!");
+            }
+            else
+            {
+                HUD.ShowMessage("+1 " + cell.ore.name);
+            }
         }
 
         mine.RemoveCell(pos);
