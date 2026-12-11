@@ -7,6 +7,7 @@ public class HUD : MonoBehaviour
 
     public TMP_Text statsText;
     public TMP_Text messageText;
+    public TMP_Text promptText;
     public Backpack backpack;
     public Wallet wallet;
     public Transform player;
@@ -18,6 +19,7 @@ public class HUD : MonoBehaviour
     {
         instance = this;
         messageText.text = "";
+        promptText.text = "";
     }
 
     void Update()
@@ -41,5 +43,13 @@ public class HUD : MonoBehaviour
 
         instance.messageText.text = message;
         instance.messageTimer = 2f;
+    }
+
+    public static void ShowPrompt(string prompt)
+    {
+        if (instance == null)
+            return;
+
+        instance.promptText.text = prompt;
     }
 }
