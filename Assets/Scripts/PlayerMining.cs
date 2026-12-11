@@ -47,7 +47,12 @@ public class PlayerMining : MonoBehaviour
         cell.health -= mineSpeed * Time.deltaTime;
 
         if (cell.health > 0f)
+        {
+            float darkness = Mathf.Lerp(0.35f, 1f, cell.health / cell.maxHealth);
+            Color shade = new Color(cell.color.r * darkness, cell.color.g * darkness, cell.color.b * darkness);
+            mine.mineTilemap.SetColor(pos, shade);
             return;
+        }
 
         if (cell.ore != null)
         {

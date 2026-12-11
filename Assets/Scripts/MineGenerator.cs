@@ -66,11 +66,13 @@ public class MineGenerator : MonoBehaviour
         else
         {
             cell.health += 0.5f;
+            cell.color = cell.ore.color;
             mineTilemap.SetTile(pos, stoneTiles[layer]);
-            mineTilemap.SetTileFlags(pos, TileFlags.None);
-            mineTilemap.SetColor(pos, cell.ore.color);
         }
 
+        cell.maxHealth = cell.health;
+        mineTilemap.SetTileFlags(pos, TileFlags.None);
+        mineTilemap.SetColor(pos, cell.color);
         cells[pos] = cell;
     }
 
