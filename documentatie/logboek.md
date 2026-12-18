@@ -10,8 +10,8 @@ in dit logboek staat wat ik per dag heb gedaan, welke keuzes ik heb gemaakt en w
 
 ik was eerst met een ander project bezig (grappling man). ik had per ongeluk de folder van dat project verwijderd, waardoor al mijn werk weg was. daardoor moest ik overstappen naar een nieuw project met maar 2 weken de tijd: dig to the centre. sindsdien staat alles op github zodat dit niet meer kan gebeuren.
 
-> **[ZELF INVULLEN]** wanneer heb ik dit met de docent besproken en wat hebben we afgesproken? (bijvoorbeeld: nieuw mvp, nieuwe planning, wat er nog in moet)
-
+2 weken voor de opleverings datum kwam ik er achter dat ik perongeluk de Folder had verwijderd met mijn keuzedeel erin. Toen ben ik meteen naar de docent toegelopen
+en overlegd wat de handigste keuze was vandaar kwam ik snel op het idee van Dig to the centre sinds ik dit sorrt spellen best wel leuk vind.
 ---
 
 ## 25 november: project opzetten
@@ -94,9 +94,7 @@ feedback die ik kreeg: er miste een duidelijk einddoel, playtests met klasgenote
 
 ## playtests met klasgenoten
 
-> **[ZELF INVULLEN NA DE PLAYTESTS]** zie `documentatie/playtest formulier.md`.
-> schrijf hier per playtest: datum, wie, wat ze zeiden en wat ik daarna heb aangepast.
-
+ik heb helaas nog geen testen kunnen doen omdat ik ziek was op  vrijdag 18 december de inlever datum. mijn plan was om op die dag testen de doen
 ---
 
 ## wat ik heb geleerd
