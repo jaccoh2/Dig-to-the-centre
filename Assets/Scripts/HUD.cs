@@ -19,6 +19,10 @@ public class HUD : MonoBehaviour
     void Awake()
     {
         instance = this;
+
+        AddOutline(statsText);
+        AddOutline(messageText);
+
         messageText.text = "";
         promptText.text = "";
     }
@@ -35,6 +39,12 @@ public class HUD : MonoBehaviour
             if (messageTimer <= 0f)
                 messageText.text = "";
         }
+    }
+
+    void AddOutline(TMP_Text text)
+    {
+        text.outlineWidth = 0.25f;
+        text.outlineColor = new Color32(20, 20, 30, 255);
     }
 
     public static void ShowMessage(string message, float duration = 2f)

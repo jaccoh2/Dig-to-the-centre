@@ -15222,7 +15222,7 @@ CompositeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_GeometryType: 0
+  m_GeometryType: 1
   m_GenerationType: 0
   m_EdgeRadius: 0
   m_ColliderPaths:
@@ -15795,7 +15795,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!58 &1500939321
 CircleCollider2D:
@@ -16362,6 +16362,60 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1689642887}
   m_CullTransparentMesh: 1
+--- !u!1 &1752415757
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1752415759}
+  - component: {fileID: 1752415758}
+  m_Layer: 0
+  m_Name: Sky
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1752415758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752415757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6548105d11d9840850301554932cdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CloudBackground
+  cam: {fileID: 519420031}
+  skyColor: {r: 0.53, g: 0.81, b: 0.98, a: 1}
+  cloudCount: 16
+  minHeight: -6.3
+  maxHeight: -2.5
+  width: 60
+  parallax: 0.85
+  surface: {fileID: 427042795}
+  undergroundColor: {r: 0.03, g: 0.03, b: 0.06, a: 1}
+  fadeDepth: 12
+--- !u!4 &1752415759
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752415757}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1822159995
 GameObject:
   m_ObjectHideFlags: 0
@@ -16397,6 +16451,7 @@ MonoBehaviour:
   shaftWidth: 8
   depth: 100
   rowsPerLayer: 25
+  coreColor: {r: 1, g: 0.45, b: 0.1, a: 1}
   wallTile: {fileID: 11400000, guid: 34cf5e2f41c65784ca4bc40fa118be53, type: 2}
   stoneTiles:
   - {fileID: 11400000, guid: bfda7e1f02b47ea44a0d8987ffc404b7, type: 2}
@@ -17761,3 +17816,4 @@ SceneRoots:
   - {fileID: 611450635}
   - {fileID: 2016270679}
   - {fileID: 2073344452}
+  - {fileID: 1752415759}

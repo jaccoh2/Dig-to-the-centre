@@ -71,6 +71,9 @@ public class PlayerMining : MonoBehaviour
         }
 
         mine.RemoveCell(pos);
+
+        if (cell.isCore)
+            WinScreen.Show();
     }
 
     void Warn(string message)

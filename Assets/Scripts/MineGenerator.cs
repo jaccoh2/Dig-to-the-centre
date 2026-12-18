@@ -10,6 +10,7 @@ public class MineGenerator : MonoBehaviour
     public int shaftWidth = 8;
     public int depth = 100;
     public int rowsPerLayer = 25;
+    public Color coreColor = new Color(1f, 0.45f, 0.1f);
 
     public TileBase wallTile;
     public TileBase[] stoneTiles;
@@ -49,6 +50,12 @@ public class MineGenerator : MonoBehaviour
     {
         int layer = Mathf.Min(row / rowsPerLayer, stoneTiles.Length - 1);
 
+        if (row == depth - 1)
+        {
+            CreateCore(pos, layer);
+            return;
+        }
+
         MineCell cell = new MineCell();
         cell.hardness = layer + 1;
         cell.health = 0.5f + layer * 0.75f;
@@ -71,6 +78,21 @@ public class MineGenerator : MonoBehaviour
         }
 
         cell.maxHealth = cell.health;
+        mineTilemap.SetTileFlags(pos, TileFlags.None);
+        mineTilemap.SetColor(pos, cell.color);
+        cells[pos] = cell;
+    }
+
+    void CreateCore(Vector3Int pos, int layer)
+    {
+        MineCell cell = new MineCell();
+        cell.isCore = true;
+        cell.hardness = layer + 1;
+        cell.health = 4f;
+        cell.maxHealth = cell.health;
+        cell.color = coreColor;
+
+        mineTilemap.SetTile(pos, stoneTiles[layer]);
         mineTilemap.SetTileFlags(pos, TileFlags.None);
         mineTilemap.SetColor(pos, cell.color);
         cells[pos] = cell;
